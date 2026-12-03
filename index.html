@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="STATIC: a five-episode first-person horror game. Every radio in the valley is playing your voice."
+    />
+    <meta name="theme-color" content="#05070b" />
+    <title>Static</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2305070b%22/%3E%3Ctext x=%2216%22 y=%2224%22 font-size=%2222%22 font-family=%22Arial Black,sans-serif%22 text-anchor=%22middle%22 fill=%22%23e8d9b0%22%3ES%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <div id="hud">
+      <div id="obj"></div>
+      <div id="comp"></div>
+      <div id="dist"></div>
+      <div id="dd"></div>
+      <div id="xr"></div>
+      <div id="xh"></div>
+      <div id="prompt">
+        <span id="ptxt"></span>
+        <div class="bar" id="pbar"><i></i></div>
+      </div>
+      <div id="toast"></div>
+      <div id="wp">◆<small id="wpd"></small></div>
+      <div id="tip"><b id="tipT"></b><span id="tipX"></span></div>
+      <canvas id="map" width="760" height="1000" aria-label="Map of Harrow Ridge"></canvas>
+      <div id="sub"></div>
+      <div id="vit">
+        <div id="hpn">100</div>
+        <div class="bar" id="hp"><i></i></div>
+        <div class="bar" id="st"><i></i></div>
+      </div>
+      <div id="wpn">
+        <div id="ammo"><span id="mag">12</span> <small id="res">/ 24</small></div>
+        <div id="wname">Service pistol</div>
+      </div>
+    </div>
+    <div id="fade"></div>
+    <div id="cardt"></div>
+    <div class="ov on" id="menu">
+      <div class="card" id="mcard">
+        <h1>STATIC</h1>
+        <nav class="eps" id="eps" aria-label="Episodes"></nav>
+        <h2 id="mtitle"></h2>
+        <div id="mprev" class="prev" hidden>
+          <h3>Previously</h3>
+          <p id="mprevT"></p>
+        </div>
+        <div id="mblurb"></div>
+        <p id="mprog" class="hint"></p>
+        <button id="go" disabled>Tuning in…</button>
+        <p id="touch">This episode needs a keyboard and mouse, or a controller.</p>
+        <div class="guide" id="guide">
+          <h3>How to play</h3>
+          <p>
+            <span id="mgoal"></span> Follow the <b>◆</b> marker on screen and on the compass, or the orange trail posts.
+            Press <b>M</b> for the map.
+          </p>
+          <div class="foes" id="mfoes"></div>
+          <p>Yellow glow: ammo. Red glow: first aid. Teal glow: tapes that explain what is happening.</p>
+        </div>
+        <div id="settings" class="set">
+          <label
+            ><span>Mouse sensitivity <b id="vSens"></b></span
+            ><input id="sSens" type="range" min="0.3" max="3" step="0.05"
+          /></label>
+          <label
+            ><span>Field of view <b id="vFov"></b></span><input id="sFov" type="range" min="60" max="100" step="1"
+          /></label>
+          <label><span>Invert look up and down</span><input id="sInv" type="checkbox" /></label>
+          <label
+            ><span>Volume <b id="vVol"></b></span><input id="sVol" type="range" min="0" max="1" step="0.05"
+          /></label>
+          <label><span>Reduce screen shake and static</span><input id="sCalm" type="checkbox" /></label>
+          <label
+            ><span>Graphics</span
+            ><select id="sQ">
+              <option value="high">High</option>
+              <option value="low">Low (faster)</option>
+            </select></label
+          >
+        </div>
+        <div class="keys" id="keys">
+          <b>W A S D</b><span>move</span><b>Shift</b><span>sprint</span><b>Space</b><span>jump</span><b>C (hold)</b
+          ><span>crouch, quieter</span><b>Left click</b><span>shoot or swing</span><b>Right click</b
+          ><span>aim down sights</span><b>1, 2, Q, wheel</b><span>switch weapon</span><b>R</b><span>reload</span><b>F</b
+          ><span>flashlight</span><b>E</b><span>interact (hold for some)</span><b>M</b><span>map</span><b>Esc</b
+          ><span>pause</span>
+        </div>
+        <p class="hint">
+          Controllers work too: sticks to move and look, RT fire, LT aim, A jump, B crouch, X interact, Y switch, RB
+          reload, LB flashlight, View map.<br />Best with headphones. The voices in the trees use your browser's speech.
+        </p>
+      </div>
+    </div>
+    <div class="ov" id="pause">
+      <div class="card" id="pcard">
+        <h2>Paused</h2>
+        <p>The fog waits for you.</p>
+        <p id="pobj"></p>
+        <button id="resume">Resume</button>
+      </div>
+    </div>
+    <div class="ov" id="tape">
+      <div class="card">
+        <h2 id="tt"></h2>
+        <p id="tx"></p>
+        <p class="hint">Press E or click to put it away</p>
+      </div>
+    </div>
+    <div class="ov" id="dead">
+      <div class="card">
+        <h1 style="font-size: clamp(48px, 10vw, 110px)">SIGNAL LOST</h1>
+        <p>The fog has you. By morning they'll be wearing your face.</p>
+        <button id="retry">Try again</button>
+      </div>
+    </div>
+    <div class="ov" id="end">
+      <div class="card">
+        <h1 style="font-size: clamp(48px, 10vw, 110px)">STATIC</h1>
+        <h2 id="endT"></h2>
+        <div class="stats" id="stats"></div>
+        <p id="endL"></p>
+        <p class="hint" id="endN"></p>
+        <button id="again"></button> <button id="replay" class="alt">Replay this episode</button>
+      </div>
+    </div>
+    <script>
+      setTimeout(() => {
+        if (!window.__ready) {
+          const b = document.getElementById('go');
+          b.textContent = 'No signal. The 3D engine did not load, so reload the page.';
+        }
+      }, 20000);
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

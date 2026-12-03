@@ -1,0 +1,6 @@
+dist
+dist-single
+legacy
+node_modules
+test-results
+package-lock.json
