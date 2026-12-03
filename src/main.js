@@ -21,6 +21,7 @@ import './actors/viewmodel.js';
 import './story/interact.js';
 import './ui/menu.js';
 import './engine/controls.js';
+import './engine/touch.js';
 import { comp } from './engine/post.js';
 import { lowFx } from './engine/quality.js';
 import { padRead } from './engine/input.js';

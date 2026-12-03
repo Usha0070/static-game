@@ -230,7 +230,11 @@ export function weap(dt) {
     tip(
       'reload',
       'Ammo',
-      K('R reloads. Out of rounds? Press Q for the fire axe.', 'RB reloads. Out of rounds? Press Y for the fire axe.'),
+      K(
+        'R reloads. Out of rounds? Press Q for the fire axe.',
+        'RB reloads. Out of rounds? Press Y for the fire axe.',
+        'RELOAD reloads. Out of rounds? Tap SWAP for the fire axe.',
+      ),
     );
   if (P.weapon === 0 && P.mag === 0 && P.res > 0 && P.reload <= 0 && P.cd <= 0) reload();
 }

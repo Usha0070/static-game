@@ -1,5 +1,6 @@
 /** Browser input wiring: pointer lock, mouse, keyboard and overlay buttons. */
-import { $, clamp } from '../core/util.js';
+import { $, TOUCH, clamp } from '../core/util.js';
+import { enterTouchPlay } from './touch.js';
 import { EP, EPISODES } from '../core/episode.js';
 import { G, P, keys, sway } from '../core/state.js';
 import { R, cam, scene } from './renderer.js';
@@ -15,6 +16,7 @@ import { toggleMap } from '../ui/map.js';
 import { vm } from '../actors/viewmodel.js';
 // ---------- browser input
 function lock() {
+  if (TOUCH) return;
   try {
     const p = R.domElement.requestPointerLock();
     if (p && p.catch)
@@ -54,7 +56,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) pause();
 });
 addEventListener('mousemove', (e) => {
-  if (G.state !== 'play' || (G.lockOK && !document.pointerLockElement)) return;
+  if (TOUCH || G.state !== 'play' || (G.lockOK && !document.pointerLockElement)) return;
   const k = (0.0022 * S.sens * cam.fov) / S.fov;
   P.yaw -= e.movementX * k;
   P.pitch = clamp(P.pitch - e.movementY * k * (S.inv ? -1 : 1), -1.45, 1.45);
@@ -134,6 +136,7 @@ $('tape').onclick = closeTape;
 $('go').onclick = () => {
   initAudio();
   lock();
+  enterTouchPlay();
   document.activeElement.blur();
   hide('menu');
   $('hud').classList.add('on');

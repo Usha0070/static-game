@@ -15,7 +15,7 @@ export function setStage(s) {
   G.stage = s;
   G.spawnT = s === LV.holdStage ? 2 : 6;
   G.checkpoint = { x: P.pos.x, z: P.pos.z };
-  $('obj').textContent = OBJ[s][0];
+  $('obj').textContent = OBJ[s][0].replace('Hold E', K('Hold E', 'Hold X', 'Hold USE'));
   G.objTarget = OBJ[s][1];
   toast('Objective updated');
   if (G.sc.onStage) G.sc.onStage(s);
@@ -26,6 +26,7 @@ export function setStage(s) {
       K(
         'W A S D to move, mouse to look. Hold Shift to sprint, hold C to crouch.',
         'Left stick to move, right stick to look. Click the left stick to sprint, B to crouch.',
+        'Left thumb moves: push to the edge to sprint. Drag with your right thumb to look. CROUCH toggles crouching.',
       ),
     );
     tip(
@@ -34,6 +35,7 @@ export function setStage(s) {
       K(
         'Follow the ◆ marker and the orange trail posts. Press M to open the map.',
         'Follow the ◆ marker and the orange trail posts. Press View to open the map.',
+        'Follow the ◆ marker and the orange trail posts. Tap MAP to open the map.',
       ),
     );
     tip(
@@ -42,6 +44,7 @@ export function setStage(s) {
       K(
         'F turns your flashlight on and off. Some things in the fog hate being watched.',
         'LB turns your flashlight on and off. Some things in the fog hate being watched.',
+        'LIGHT turns your flashlight on and off. Some things in the fog hate being watched.',
       ),
     );
   }
@@ -52,6 +55,7 @@ export function setStage(s) {
       K(
         `Hold E for 16 seconds to ${G.sc.hold.verb}. They will come for you. Let go to fight: your progress is kept.`,
         `Hold X for 16 seconds to ${G.sc.hold.verb}. They will come for you. Let go to fight: your progress is kept.`,
+        `Hold USE for 16 seconds to ${G.sc.hold.verb}. They will come for you. Let go to fight: your progress is kept.`,
       ),
     );
 }

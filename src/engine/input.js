@@ -1,5 +1,6 @@
 /** Gamepad polling and the combined movement input. */
 import { G, keys } from '../core/state.js';
+import { stick } from './touch.js';
 let padPrev = [];
 export function padRead() {
   let g = null;
@@ -32,6 +33,8 @@ export function readInput() {
     f -= g.ly;
     s += g.lx;
   }
+  f += stick.f;
+  s += stick.s;
   const L = Math.hypot(f, s);
   if (L > 1) {
     f /= L;
@@ -40,8 +43,8 @@ export function readInput() {
   return {
     f,
     s,
-    sprint: !!(keys.ShiftLeft || keys.ShiftRight || (g && g.b[10])),
-    crouch: !!(keys.KeyC || (g && g.b[1])),
+    sprint: !!(keys.ShiftLeft || keys.ShiftRight || (g && g.b[10]) || stick.sprint),
+    crouch: !!(keys.KeyC || (g && g.b[1]) || stick.crouch),
     aim: !!(G.mouseR || (g && g.b[6])),
   };
 }

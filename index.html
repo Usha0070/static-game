@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta
       name="description"
       content="STATIC: a five-episode first-person horror game. Every radio in the valley is playing your voice."
@@ -42,6 +45,7 @@
         <div id="wname">Service pistol</div>
       </div>
     </div>
+    <div id="rotate" role="alert">Turn your phone sideways to play.</div>
     <div id="fade"></div>
     <div id="cardt"></div>
     <div class="ov on" id="menu">
@@ -56,12 +60,16 @@
         <div id="mblurb"></div>
         <p id="mprog" class="hint"></p>
         <button id="go" disabled>Tuning in…</button>
-        <p id="touch">This episode needs a keyboard and mouse, or a controller.</p>
+        <p id="touch">
+          On a phone or tablet: turn it sideways. Your left thumb moves (push to the edge to sprint), your right thumb
+          drags to look, and the buttons do the rest. Headphones help.
+        </p>
         <div class="guide" id="guide">
           <h3>How to play</h3>
           <p>
             <span id="mgoal"></span> Follow the <b>◆</b> marker on screen and on the compass, or the orange trail posts.
-            Press <b>M</b> for the map.
+            <span class="kb">Press <b>M</b></span
+            ><span class="tc">Tap <b>Map</b></span> for the map.
           </p>
           <div class="foes" id="mfoes"></div>
           <p>Yellow glow: ammo. Red glow: first aid. Teal glow: tapes that explain what is happening.</p>
@@ -94,7 +102,7 @@
           ><span>flashlight</span><b>E</b><span>interact (hold for some)</span><b>M</b><span>map</span><b>Esc</b
           ><span>pause</span>
         </div>
-        <p class="hint">
+        <p class="hint kb">
           Controllers work too: sticks to move and look, RT fire, LT aim, A jump, B crouch, X interact, Y switch, RB
           reload, LB flashlight, View map.<br />Best with headphones. The voices in the trees use your browser's speech.
         </p>
@@ -112,7 +120,9 @@
       <div class="card">
         <h2 id="tt"></h2>
         <p id="tx"></p>
-        <p class="hint">Press E or click to put it away</p>
+        <p class="hint">
+          <span class="kb">Press E or click to put it away</span><span class="tc">Tap to put it away</span>
+        </p>
       </div>
     </div>
     <div class="ov" id="dead">

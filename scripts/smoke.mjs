@@ -45,6 +45,35 @@ for (const ep of list) {
   failed += errors.length ? 1 : 0;
   await page.close();
 }
+
+// phone pass: touch controls appear, and a right-thumb drag turns the camera
+{
+  const ctx = await browser.newContext({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(`${url}?ep=${list[0]}`);
+  await page.waitForFunction(() => window.__ready === true, null, { timeout: 30000 });
+  await page.tap('#go');
+  await page.waitForTimeout(12000); // let the opening cutscene hand over control
+  const compass = () =>
+    page.evaluate(() => [...document.getElementById('comp').children].map((c) => c.style.left).join());
+  const before = await compass();
+  const cdp = await ctx.newCDPSession(page);
+  const touch = (type, x) =>
+    cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x === null ? [] : [{ x, y: 150, id: 1 }] });
+  await touch('touchStart', 500);
+  for (let x = 480; x >= 300; x -= 20) await touch('touchMove', x);
+  await touch('touchEnd', null);
+  await page.waitForTimeout(300);
+  if (!(await page.isVisible('#touchUI'))) errors.push('touch controls not shown');
+  if ((await compass()) === before) errors.push('dragging did not turn the camera');
+  await page.screenshot({ path: 'test-results/phone-play.png' });
+  console.log(`phone: ${errors.length ? 'FAIL' : 'ok'}`);
+  errors.forEach((e) => console.log('   ', e));
+  failed += errors.length ? 1 : 0;
+  await ctx.close();
+}
 await browser.close();
 server.httpServer.close();
 process.exit(failed ? 1 : 0);

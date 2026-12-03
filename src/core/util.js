@@ -26,3 +26,5 @@ export const m4 = new THREE.Matrix4(),
   sc = new V3(),
   UP = new V3(0, 1, 0),
   ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
+/** True on phones and tablets (a finger is the main pointer), which get on-screen controls. */
+export const TOUCH = !!globalThis.matchMedia?.('(pointer: coarse)').matches;

@@ -104,7 +104,7 @@ export function interact(dt) {
     return;
   }
   if (it.hold) {
-    setText($('ptxt'), (G.pad ? 'Hold X to ' : 'Hold E to ') + G.sc.hold.verb);
+    setText($('ptxt'), K('Hold E to ', 'Hold X to ', 'Hold USE to ') + G.sc.hold.verb);
     pb.style.display = 'block';
     if (keys.KeyE || (G.pad && G.pad.b[2])) {
       G.holding = true;
@@ -120,7 +120,7 @@ export function interact(dt) {
     }
     pb.firstChild.style.width = G.holdP * 100 + '%';
   } else {
-    setText($('ptxt'), (G.pad ? 'X: ' : 'E: ') + it.label);
+    setText($('ptxt'), K('E: ', 'X: ', 'USE: ') + it.label);
     pb.style.display = 'none';
   }
 }
@@ -133,6 +133,7 @@ export function pickups() {
         K(
           'Teal glow: a tape. Press E next to it to listen. Tapes explain what is happening out here.',
           'Teal glow: a tape. Press X next to it to listen. Tapes explain what is happening out here.',
+          'Teal glow: a tape. Tap USE next to it to listen. Tapes explain what is happening out here.',
         ),
       );
   for (const p of pick) {

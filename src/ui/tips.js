@@ -1,12 +1,12 @@
 /** One-time contextual tips. */
-import { $ } from '../core/util.js';
+import { $, TOUCH } from '../core/util.js';
 import { G } from '../core/state.js';
 // ---------- tips: each shows once, one at a time
 const tipEl = $('tip'),
   tipSeen = new Set(),
   tipQ = [];
 let tipT = 0;
-export const K = (k, p) => (G.pad ? p : k);
+export const K = (k, p, t = k) => (G.pad ? p : TOUCH ? t : k);
 export function tip(id, title, text) {
   if (tipSeen.has(id)) return;
   tipSeen.add(id);

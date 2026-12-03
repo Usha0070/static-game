@@ -1,4 +1,5 @@
 /** The fold-out survey map (M). */
+import { K } from './tips.js';
 import { $ } from '../core/util.js';
 import { G, P } from '../core/state.js';
 import { H, SL, TRAIL } from '../world/terrain.js';
@@ -147,5 +148,5 @@ export function drawMap() {
   x.fillStyle = '#2a241e';
   x.font = '14px "Special Elite", monospace';
   x.textAlign = 'right';
-  x.fillText(G.pad ? 'View: close map' : 'M: close map', 740, 964);
+  x.fillText(K('M: close map', 'View: close map', 'MAP: close map'), 740, 964);
 }
