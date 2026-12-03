@@ -2,7 +2,7 @@
 
 A five-episode first-person horror game for the browser. Every radio in the valley is playing your voice.
 
-**Play it: https://usha0070.github.io/static-game/** (desktop browser with keyboard and mouse, or a controller; headphones recommended)
+**Play it: https://usha0070.github.io/static-game/** on a computer (keyboard and mouse, or a controller) or on a phone or tablet held sideways. Headphones recommended.
 
 Built with [Three.js](https://threejs.org/) and [Vite](https://vitejs.dev/). All of the art and sound is generated in code: there are no image or audio files.
 
@@ -19,17 +19,17 @@ The game needs a web server, because ES modules do not load from `file://`. To g
 
 ## Scripts
 
-| Script                 | What it does                                                                                                                                 |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`          | Development server with hot reload                                                                                                           |
-| `npm run build`        | Production build into `dist/`, which can be hosted on any static host                                                                        |
-| `npm run build:single` | The whole game as one offline HTML file in `dist-single/`                                                                                    |
-| `npm run preview`      | Serves `dist/` locally                                                                                                                       |
-| `npm run lint`         | ESLint                                                                                                                                       |
-| `npm run format`       | Prettier                                                                                                                                     |
-| `npm test`             | Vitest unit tests: episode data and saved progress                                                                                           |
-| `npm run smoke`        | Builds, then plays each episode for a few seconds in headless Edge or Chrome and fails on any page error. Screenshots go to `test-results/`. |
-| `npm run check`        | Lint, then tests, then the build                                                                                                             |
+| Script                 | What it does                                                                                                                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run dev`          | Development server with hot reload                                                                                                                                                                     |
+| `npm run build`        | Production build into `dist/`, which can be hosted on any static host                                                                                                                                  |
+| `npm run build:single` | The whole game as one offline HTML file in `dist-single/`                                                                                                                                              |
+| `npm run preview`      | Serves `dist/` locally                                                                                                                                                                                 |
+| `npm run lint`         | ESLint                                                                                                                                                                                                 |
+| `npm run format`       | Prettier                                                                                                                                                                                               |
+| `npm test`             | Vitest unit tests: episode data and saved progress                                                                                                                                                     |
+| `npm run smoke`        | Builds, then plays each episode for a few seconds in headless Edge or Chrome, plus one emulated-phone pass that checks the touch controls. Fails on any page error. Screenshots go to `test-results/`. |
+| `npm run check`        | Lint, then tests, then the build                                                                                                                                                                       |
 
 ## How the code is organised
 
@@ -72,6 +72,16 @@ docs/STORY.md        the story bible: timeline, characters, creature rules and w
 3. Register both, in `core/episode.js` and `episodes/index.js`.
 4. Run `npm test`. It checks the objectives, tapes, enemy types and menu entries.
 5. Update `docs/STORY.md`.
+
+## Phones and tablets
+
+Phones and tablets are detected with the `(pointer: coarse)` media query. On them, `src/engine/touch.js` adds on-screen controls:
+
+- **Move:** a floating stick under the left thumb. Push it past the rim to sprint.
+- **Look:** drag on the right side. The FIRE button turns the camera too while it's held.
+- **Buttons:** Aim, Jump, Crouch, Use (hold for the long objectives), Reload, Swap, Light, Map and Pause.
+
+All instruction text switches to the button names. Graphics start on Low. On Android, the game goes full screen and locks to landscape. On iPhone, a "turn sideways" screen covers the game while the phone is upright.
 
 ## Saved data
 
