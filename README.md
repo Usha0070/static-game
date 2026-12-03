@@ -2,6 +2,8 @@
 
 A five-episode first-person horror game for the browser. Every radio in the valley is playing your voice.
 
+**Play it: https://usha0070.github.io/static-game/** (desktop browser with keyboard and mouse, or a controller; headphones recommended)
+
 Built with [Three.js](https://threejs.org/) and [Vite](https://vitejs.dev/). All of the art and sound is generated in code: there are no image or audio files.
 
 ## Quick start
